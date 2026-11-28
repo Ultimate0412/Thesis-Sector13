@@ -40,10 +40,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8294259306284074109}
-  - component: {fileID: 8294037067420452199}
   - component: {fileID: 5742869299683612948}
   - component: {fileID: 6246085050329388301}
   - component: {fileID: 7016524161370858442}
+  - component: {fileID: 4324237039937117350}
   m_Layer: 0
   m_Name: Enemy_Hammer
   m_TagString: Untagged
@@ -70,29 +70,6 @@ Transform:
   - {fileID: 3185245760061436322}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &8294037067420452199
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7980087161198620101}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.02
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!54 &5742869299683612948
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -118,7 +95,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 1
 --- !u!114 &6246085050329388301
 MonoBehaviour:
@@ -204,6 +181,29 @@ MonoBehaviour:
   anchorPoint: {fileID: 5394820373528500998}
   localPosition: {x: 1.05, y: -0.15, z: 0.55}
   localEulerAngles: {x: 0, y: 0, z: -90}
+--- !u!136 &4324237039937117350
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7980087161198620101}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.79, z: 0}
 --- !u!1001 &2027887588298804280
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256,6 +256,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4988634826137582704, guid: c546c4c0d37503f4aaba3c968c416fa4, type: 3}
+      propertyPath: InitialModule.startSizeY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4988634826137582704, guid: c546c4c0d37503f4aaba3c968c416fa4, type: 3}
+      propertyPath: InitialModule.startSizeZ.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4988634826137582704, guid: c546c4c0d37503f4aaba3c968c416fa4, type: 3}
+      propertyPath: InitialModule.startRotationX.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4988634826137582704, guid: c546c4c0d37503f4aaba3c968c416fa4, type: 3}
+      propertyPath: InitialModule.startRotationY.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -286,15 +302,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1988715057091670343, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.128
       objectReference: {fileID: 0}
     - target: {fileID: 1988715057091670343, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.05
+      value: 1.742
       objectReference: {fileID: 0}
     - target: {fileID: 1988715057091670343, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 1.109
       objectReference: {fileID: 0}
     - target: {fileID: 1988715057091670343, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_LocalRotation.w
@@ -323,6 +339,14 @@ PrefabInstance:
     - target: {fileID: 1988715057091670343, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4128922585735055653, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4715289822817249290, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7954419636186475161, guid: 25e506b675652b342bf845ef4d80fccf, type: 3}
       propertyPath: m_Name

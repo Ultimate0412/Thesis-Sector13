@@ -95,12 +95,25 @@ public class PackageTraceApplier : MonoBehaviour
         if (spawnTable == null) spawnTable = Resources.Load<TraceSpawnTable>("TraceSpawnTable");
 
         EnsureMaterialsLoaded();
+        EnsurePackageRenderingLayers();
 
         // Authored slots are laid out in the prefab for preview only. Hide them
         // before the first frame; ApplyTraces opens the ones that belong to this parcel.
         var authored = GetComponentsInChildren<DecalSlot>(true);
         for (int i = 0; i < authored.Length; i++)
             authored[i].SetVisible(false);
+    }
+
+    private void EnsurePackageRenderingLayers()
+    {
+        // Keep package renderers on PackageDecalLayer (bit 1) and off default bit 0
+        // so package decals only project onto the box and floor decals don't bleed onto it.
+        var renderers = GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            uint mask = renderers[i].renderingLayerMask;
+            renderers[i].renderingLayerMask = (mask & ~1u) | PackageDecalLayer;
+        }
     }
 
     private void Start()

@@ -34,6 +34,15 @@ public class StorageReactionRule
     [Tooltip("ตำแหน่งที่ศัตรูจะเกิด")]
     public SpawnLocationMode spawnLocation = SpawnLocationMode.AtStorageSlots;
 
+    [Tooltip("กำหนด Offset และมุมหันเฉพาะกฎนี้เอง (ถ้าไม่ติ๊กจะใช้ค่าจาก StorageHazardManager)")]
+    public bool overrideSpawnOffset = false;
+
+    [Tooltip("ระยะขยับเยื้องออกจากชั้นวางของเฉพาะกฎนี้ (X=ขวา, Y=บน, Z=หน้า)")]
+    public Vector3 customSpawnOffset = new Vector3(0f, 0.1f, 0.8f);
+
+    [Tooltip("มุมหมุนแกน Y เพิ่มเติม (องศา) เฉพาะกฎนี้")]
+    public float customSpawnYawOffset = 0f;
+
     [Tooltip("ทำลายกล่องพัสดุทั้งสองชิ้นทันทีเมื่อมอนสเตอร์เกิด")]
     public bool destroyReactingBoxes = true;
 
@@ -99,8 +108,11 @@ public class StorageHazardManager : MonoBehaviour
     public float maxReactionDistance = 2.0f;
 
     [Header("Spawn Position Settings")]
-    [Tooltip("ระยะขยับเยื้องออกจากชั้นวางของ เพื่อไม่ให้ศัตรูเกิดแล้วติดอยู่ในชั้นวาง (X, Y, Z ข้างหน้า)")]
+    [Tooltip("ระยะขยับเยื้องออกจากชั้นวางของ เพื่อไม่ให้ศัตรูเกิดแล้วติดอยู่ในชั้นวาง (X=ขวา, Y=บน, Z=หน้า)")]
     public Vector3 spawnOffset = new Vector3(0f, 0.1f, 0.8f);
+
+    [Tooltip("มุมหมุนแกน Y เพิ่มเติม (องศา) เทียบกับทิศทางของ Slot (เช่น 180 เพื่อหันกลับด้าน)")]
+    public float spawnYawOffset = 0f;
 
     [Header("Feedback Settings")]
     [Tooltip("แสดงข้อความแจ้งเตือนและตัวเลขนับถอยหลังลอยอยู่เหนือกล่องที่ทำปฏิกิริยาหรือไม่")]
@@ -426,21 +438,16 @@ public class StorageHazardManager : MonoBehaviour
         Debug.LogError($"<color=#FF0044>[StorageHazardManager] ปฏิกิริยาปะทุสมบูรณ์!</color> สปอนศัตรูจากการกลายพันธุ์ของ {reaction.itemA.name} และ {reaction.itemB.name}!");
 
         Vector3 midpoint = (reaction.itemA.transform.position + reaction.itemB.transform.position) * 0.5f;
-        Quaternion spawnRotation = Quaternion.identity;
 
-        // คำนวณตำแหน่งเกิดด้านหน้าชั้นวางของ
+        // คำนวณตำแหน่งเกิดและมุมหันด้านหน้าชั้นวางของ
         Transform slotTrans = null;
-        if (storageRoom.slotPositions != null && reaction.slotIndexA < storageRoom.slotPositions.Length)
+        if (storageRoom != null && storageRoom.slotPositions != null &&
+            reaction.slotIndexA >= 0 && reaction.slotIndexA < storageRoom.slotPositions.Length)
         {
             slotTrans = storageRoom.slotPositions[reaction.slotIndexA];
         }
 
-        Vector3 spawnPos = midpoint;
-        if (slotTrans != null)
-        {
-            spawnPos = midpoint + slotTrans.forward * spawnOffset.z + slotTrans.up * spawnOffset.y + slotTrans.right * spawnOffset.x;
-            spawnRotation = slotTrans.rotation;
-        }
+        CalculateStorageSlotSpawnPose(midpoint, slotTrans, reaction.rule, out Vector3 spawnPos, out Quaternion spawnRotation);
 
         // 1. สปอนศัตรู
         if (reaction.rule.spawnLocation == SpawnLocationMode.AtEnemySpawnerPoints && EnemySpawner.Instance != null)
@@ -606,5 +613,54 @@ public class StorageHazardManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void CalculateStorageSlotSpawnPose(
+        Vector3 basePosition,
+        Transform slotTrans,
+        StorageReactionRule rule,
+        out Vector3 spawnPos,
+        out Quaternion spawnRotation)
+    {
+        bool useRuleOverride = rule != null && rule.overrideSpawnOffset;
+        Vector3 offset = useRuleOverride ? rule.customSpawnOffset : spawnOffset;
+        float yawOffset = useRuleOverride ? rule.customSpawnYawOffset : spawnYawOffset;
+
+        if (slotTrans != null)
+        {
+            spawnPos = basePosition
+                + slotTrans.right * offset.x
+                + slotTrans.up * offset.y
+                + slotTrans.forward * offset.z;
+            spawnRotation = slotTrans.rotation * Quaternion.Euler(0f, yawOffset, 0f);
+        }
+        else
+        {
+            spawnPos = basePosition + offset;
+            spawnRotation = Quaternion.Euler(0f, yawOffset, 0f);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        StorageRoomManager room = storageRoom != null ? storageRoom : GetComponent<StorageRoomManager>();
+        if (room == null) room = StorageRoomManager.Instance;
+        if (room == null || room.slotPositions == null) return;
+
+        for (int i = 0; i < room.slotPositions.Length; i++)
+        {
+            Transform slot = room.slotPositions[i];
+            if (slot == null) continue;
+
+            CalculateStorageSlotSpawnPose(slot.position, slot, null, out Vector3 previewPos, out Quaternion previewRot);
+
+            Gizmos.color = new Color(1f, 0.55f, 0f, 0.9f);
+            Gizmos.DrawLine(slot.position, previewPos);
+            Gizmos.DrawWireSphere(previewPos, 0.25f);
+
+            Gizmos.color = Color.cyan;
+            Vector3 forwardDir = previewRot * Vector3.forward;
+            Gizmos.DrawRay(previewPos, forwardDir * 0.65f);
+        }
     }
 }

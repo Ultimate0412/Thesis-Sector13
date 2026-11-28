@@ -52,7 +52,7 @@ MonoBehaviour:
   itemWeight: 5
   isWeapon: 0
   category: 0
-  subCategory: 0
+  subCategory: 2
   allowedTraces: 0200000003000000
   sizeInSlots: 1
 --- !u!33 &4098281227882422299

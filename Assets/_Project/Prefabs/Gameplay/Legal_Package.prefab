@@ -505,6 +505,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -5015124219399294599, guid: f0312c6d61290a74bbdee5d2b2477e25, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5015124219399294599, guid: f0312c6d61290a74bbdee5d2b2477e25, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6610109482c8beb4f8c9a519087042f3, type: 2}
@@ -662,7 +666,7 @@ MonoBehaviour:
   chemicalResidueUVMat: {fileID: 2100000, guid: b29dea490383f0b47a666fe29cd72f64, type: 2}
   minTraceSize: {x: 0.38, y: 0.38}
   maxTraceSize: {x: 0.6, y: 0.6}
-  projectionDepth: 0.35
+  projectionDepth: 0.1
   floorMargin: 0.75
   startAngleFade: 45
   endAngleFade: 65

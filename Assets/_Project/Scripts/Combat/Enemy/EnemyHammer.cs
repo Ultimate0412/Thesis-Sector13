@@ -170,6 +170,11 @@ public class EnemyHammer : EnemyBase
     {
         base.Awake();
 
+        if (rb != null)
+        {
+            rb.constraints = RigidbodyConstraints.FreezeRotation;
+        }
+
         if (obstacleLayer.value == 0)
         {
             obstacleLayer = LayerMask.GetMask("Default");
@@ -463,7 +468,15 @@ public class EnemyHammer : EnemyBase
     private void StartWallStuntSequence()
     {
         StopActionCoroutine();
-        SetHorizontalVelocity(Vector3.zero);
+        if (rb != null && !rb.isKinematic)
+        {
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+        else
+        {
+            SetHorizontalVelocity(Vector3.zero);
+        }
         actionCoroutine = StartCoroutine(WallStuntRoutine());
     }
 
@@ -583,6 +596,10 @@ public class EnemyHammer : EnemyBase
             Vector3 normal = collision.contacts[0].normal;
             if (Vector3.Dot(normal, Vector3.up) < 0.5f)
             {
+                if (rb != null && !rb.isKinematic)
+                {
+                    rb.angularVelocity = Vector3.zero;
+                }
                 SpawnImpactVfx(collision.contacts[0].point, normal, 1f);
                 Debug.Log($"[{gameObject.name}] พุ่งชนกำแพง! เข้าสู่ Stunt_Start -> Stunt_Idle -> Stunt_End");
                 StartWallStuntSequence();
@@ -701,6 +718,7 @@ public class EnemyHammer : EnemyBase
     {
         if (rb == null || rb.isKinematic) return;
         rb.linearVelocity = new Vector3(horizontalVelocity.x, rb.linearVelocity.y, horizontalVelocity.z);
+        rb.angularVelocity = Vector3.zero;
     }
 
     private void RotateSmoothlyTowards(Vector3 direction)
