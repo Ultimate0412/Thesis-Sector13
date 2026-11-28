@@ -58,21 +58,21 @@ public class PackageManifestData
 
     public static readonly string[] StationLocations = new string[]
     {
-        "Medical Facility - Ward 9",
-        "Medical Facility - Clinic 2",
-        "Docking Bay 4 - Cargo Hub",
-        "Docking Bay 7 - Main Bay",
-        "Docking Bay 11 - Deep Pier",
-        "Hydroponics Dome B - Level 2",
-        "Hydroponics Dome A - Level 4",
-        "Reactor Core Sub-Deck 1",
-        "Reactor Core Sub-Deck 3",
-        "Crew Quarters - Block C-12",
-        "Crew Quarters - Block A-05",
-        "Research Lab Zeta - Wing 3",
-        "Engineering Bay - Deck 5",
-        "Outpost Alpha - Cargo Hub",
-        "Central Logistics Terminal"
+        "Kadia - Crimson Sector",
+        "Kadia - Ironhold",
+        "Avernia - Crystal Coast",
+        "Avernia - Sylva Republic",
+        "Neo Eridu - 7th street",
+        "Neo Eridu - Apex City",
+        "Namimus - Sector-9",
+        "Namimus - Obsidian Hive",
+        "Namimus - Vincent Monument",
+        "Starlink Corporate - Starport Kivotia",
+        "Starlink Corporate - CP City",
+        "Lunaria IV - Nova Lab",
+        "Lunaria IV - Tycho Crater",
+        "Super Terra - Neo-Tokyo",
+        "Super Terra - United Empire"
     };
 
     /// <summary>
