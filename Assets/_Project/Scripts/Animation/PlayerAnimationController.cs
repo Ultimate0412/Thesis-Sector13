@@ -54,7 +54,7 @@ public class PlayerAnimationController : MonoBehaviour
     [Tooltip("ความเร็วแนวราบขั้นต่ำที่ถือว่ากำลังเคลื่อนที่")]
     public float moveThreshold = 0.1f;
 
-    [Header("Animator (Optional)")]
+    [Header("Animator")]
     [Tooltip("ใส่ Animator ของแขน/โมเดล หากมี (ปล่อยว่างได้)")]
     public Animator animator;
 

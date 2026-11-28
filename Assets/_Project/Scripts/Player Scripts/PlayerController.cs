@@ -4,7 +4,12 @@ using UnityEngine;
 [RequireComponent(typeof(CapsuleCollider))]
 [RequireComponent(typeof(PlayerStats))]
 public class PlayerController : MonoBehaviour
-{
+{   
+    private PlayerStateBase currentState;
+    public IdleState idleState;
+    public WalkState walkState;
+    public RunState runState;
+
     [Header("Movement Speeds")]
     public float walkSpeed = 4f;
     public float runSpeed = 7f;
@@ -58,10 +63,6 @@ public class PlayerController : MonoBehaviour
     private bool jumpTriggerValid;
 
     // States
-    private PlayerStateBase currentState;
-    public IdleState idleState;
-    public WalkState walkState;
-    public RunState runState;
 
     private void Awake()
     {

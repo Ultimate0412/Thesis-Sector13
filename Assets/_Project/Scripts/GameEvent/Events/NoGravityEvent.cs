@@ -76,7 +76,7 @@ public class NoGravityEvent : GameEventBase
         eventId = "NoGravity";
         eventName = "Zero Gravity Malfunction";
         eventDescription = "Sector 13 gravity generators offline! All loose freight and entities are floating.";
-        eventColor = new Color(0.15f, 0.8f, 1.0f);
+        eventColor = new Color(1f, 0.827f, 0.302f, 1f);
         duration = 28f;
     }
 
@@ -85,7 +85,7 @@ public class NoGravityEvent : GameEventBase
         eventId = "NoGravity";
         eventName = "Zero Gravity Malfunction";
         eventDescription = "Sector 13 gravity generators offline! All loose freight and entities are floating.";
-        eventColor = new Color(0.15f, 0.8f, 1.0f);
+        eventColor = new Color(1f, 0.827f, 0.302f, 1f);
         duration = 28f;
     }
 
@@ -95,7 +95,7 @@ public class NoGravityEvent : GameEventBase
         eventId = "NoGravity";
         eventName = "Zero Gravity Malfunction";
         eventDescription = "Sector 13 gravity generators offline! All loose freight and entities are floating.";
-        eventColor = new Color(0.15f, 0.8f, 1.0f); // Bright Sci-Fi Cyan
+        eventColor = new Color(1f, 0.827f, 0.302f, 1f); // Bright Sci-Fi Cyan
         duration = 28f;
 
         base.Awake();
@@ -128,7 +128,6 @@ public class NoGravityEvent : GameEventBase
     /// </summary>
     private IEnumerator StaggeredWaveLiftOffRoutine()
     {
-        // 1. จัดการกล่องบนชั้นวาง (Option B): ปลดล็อกและดีดออกมาข้างหน้านิดหน่อยอย่างนุ่มนวล
         if (affectPlacedShelfItems)
         {
             List<BaseDropPoint> dropPointsCopy = new List<BaseDropPoint>(BaseDropPoint.allDropPoints);

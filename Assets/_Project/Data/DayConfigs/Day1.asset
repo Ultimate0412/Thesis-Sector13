@@ -28,8 +28,8 @@ MonoBehaviour:
   - {fileID: 6710169368151423947, guid: 7eccca39e9c08794f82283e35d5b121f, type: 3}
   events:
     enableRandomEvents: 0
-    minInterval: 60
-    maxInterval: 120
+    minInterval: 30
+    maxInterval: 60
     allowedEventIds:
     - NoGravity
   thief:
