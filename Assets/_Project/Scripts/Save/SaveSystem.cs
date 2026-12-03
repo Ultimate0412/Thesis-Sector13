@@ -53,6 +53,9 @@ public static class SaveSystem
 
         DeleteSlot(slot);
 
+        // เริ่มเกมใหม่ = ให้ tutorial ของช่องนี้แสดงได้อีกครั้ง
+        TutorialGuideController.ResetTutorialForSlot(slot);
+
         pendingLoadSlot = -1;
         pendingNewGame = true;
         pendingNewGameSlot = slot;

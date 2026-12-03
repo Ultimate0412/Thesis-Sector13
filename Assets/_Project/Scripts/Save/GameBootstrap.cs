@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// เตรียมวัตถุที่จำเป็นแบบ runtime (ไม่สร้าง UI)
-/// - GamePlay -> GameplaySaveLoader
+/// - GamePlay -> GameplaySaveLoader, DialogueManager, TutorialGuide, ObjectiveCompleteDialogue
 /// UI ทั้งหมด (Main Menu / Pause Menu) อยู่ใน scene และผูก reference ผ่าน Inspector
 /// </summary>
 public static class GameBootstrap
@@ -34,6 +34,24 @@ public static class GameBootstrap
         if (Object.FindAnyObjectByType<GameplaySaveLoader>() == null)
         {
             new GameObject("SaveLoader").AddComponent<GameplaySaveLoader>();
+        }
+
+        // ระบบบทสนทนากลาง (ถ้าฉากยังไม่มี instance)
+        if (Object.FindAnyObjectByType<DialogueManager>() == null)
+        {
+            new GameObject("DialogueManager").AddComponent<DialogueManager>();
+        }
+
+        // ลูกศรนำทาง Day 1
+        if (Object.FindAnyObjectByType<TutorialGuideController>() == null)
+        {
+            new GameObject("TutorialGuide").AddComponent<TutorialGuideController>();
+        }
+
+        // บทสนทนาเมื่อส่งของครบโควต้ารายวัน
+        if (Object.FindAnyObjectByType<ObjectiveCompleteDialogue>() == null)
+        {
+            new GameObject("ObjectiveCompleteDialogue").AddComponent<ObjectiveCompleteDialogue>();
         }
     }
 }

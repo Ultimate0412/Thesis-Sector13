@@ -112,6 +112,10 @@ public class DayConfig : ScriptableObject
     [Tooltip("บทสนทนา HUD ที่แสดงตอนเริ่มวันนี้")]
     public DayDialogueSettings dialogue = new DayDialogueSettings();
 
+    [Header("Objective Complete Dialogue (รายวัน)")]
+    [Tooltip("บทสนทนาที่แสดงเมื่อส่งพัสดุครบโควต้าขั้นต่ำของวันนี้")]
+    public DayDialogueSettings objectiveCompleteDialogue = new DayDialogueSettings();
+
     /// <summary>มีรายการ Prefab เฉพาะวันนี้หรือไม่</summary>
     public bool HasPackagePrefabs => packagePrefabs != null && packagePrefabs.Length > 0;
 
@@ -149,6 +153,13 @@ public class DayConfig : ScriptableObject
             dialogue.startDelay = Mathf.Max(0f, dialogue.startDelay);
             dialogue.charactersPerSecond = Mathf.Max(1f, dialogue.charactersPerSecond);
             dialogue.holdDuration = Mathf.Max(0f, dialogue.holdDuration);
+        }
+
+        if (objectiveCompleteDialogue != null)
+        {
+            objectiveCompleteDialogue.startDelay = Mathf.Max(0f, objectiveCompleteDialogue.startDelay);
+            objectiveCompleteDialogue.charactersPerSecond = Mathf.Max(1f, objectiveCompleteDialogue.charactersPerSecond);
+            objectiveCompleteDialogue.holdDuration = Mathf.Max(0f, objectiveCompleteDialogue.holdDuration);
         }
     }
 }

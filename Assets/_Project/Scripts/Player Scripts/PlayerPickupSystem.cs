@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,9 @@ using UnityEngine;
 public class PlayerPickupSystem : MonoBehaviour
 {
     public static PlayerPickupSystem Instance { get; private set; }
+
+    /// <summary>ยิงเมื่อผู้เล่นหยิบวัตถุขึ้นมาถือสำเร็จ (ส่ง GameObject ที่ถูกหยิบ)</summary>
+    public static event Action<GameObject> OnObjectPickedUp;
 
     [Header("Pickup Settings")]
     public float pickupDistance = 3f;
@@ -194,6 +198,14 @@ public class PlayerPickupSystem : MonoBehaviour
         return true;
     }
 
+    private void NotifyObjectPickedUp()
+    {
+        if (heldObject != null)
+        {
+            OnObjectPickedUp?.Invoke(heldObject);
+        }
+    }
+
     /// <summary>คืนน้ำหนักที่จองไว้ — ต้องเรียกทุกครั้งที่ของออกจากมือ</summary>
     private void ReleaseHeldWeight()
     {
@@ -330,6 +342,7 @@ public class PlayerPickupSystem : MonoBehaviour
                 if (col != null) { col.enabled = true; }
 
                 AttachHeldObjectToHand();
+                NotifyObjectPickedUp();
 
                 Debug.Log($"[PlayerPickupSystem] หยิบสินค้า '{heldObject.name}' ออกจากกล่องสำเร็จ");
             }
@@ -449,6 +462,7 @@ public class PlayerPickupSystem : MonoBehaviour
                     enemy.OnPickedUpByPlayer(this);
 
                     AttachHeldObjectToHand();
+                    NotifyObjectPickedUp();
 
                     Debug.Log($"[PlayerPickupSystem] ยกศัตรู '{enemy.name}' ขึ้นมาถือสำเร็จ!");
                     return;
@@ -486,6 +500,7 @@ public class PlayerPickupSystem : MonoBehaviour
                     if (col != null) { col.enabled = true; }
 
                     AttachHeldObjectToHand();
+                    NotifyObjectPickedUp();
                 }
             }
         }
@@ -690,6 +705,7 @@ public class PlayerPickupSystem : MonoBehaviour
                 if (col != null) { col.enabled = true; } // เปิด Collider กลับมา
 
                 AttachHeldObjectToHand();
+                NotifyObjectPickedUp();
 
                 Debug.Log("หยิบวัตถุออกจาก Drop Point กลับขึ้นมือสำเร็จ");
             }

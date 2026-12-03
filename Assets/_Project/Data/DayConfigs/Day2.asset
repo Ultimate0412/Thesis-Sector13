@@ -48,3 +48,19 @@ MonoBehaviour:
     charactersPerSecond: 35
     holdDuration: 2.5
     lines: []
+  objectiveCompleteDialogue:
+    enableDialogue: 1
+    startDelay: 1.5
+    speakerName: Shift Supervisor
+    portrait: {fileID: 0}
+    charactersPerSecond: 35
+    holdDuration: 2.5
+    lines:
+    - speakerName: Shift Supervisor
+      text: Quota cleared for today. Secure the bay and end the day at the terminal.
+      portrait: {fileID: 0}
+      charactersPerSecond: 0
+      holdDuration: 0
+      voiceClip: {fileID: 0}
+      voiceVolume: 1
+      waitForVoiceToFinish: 1
