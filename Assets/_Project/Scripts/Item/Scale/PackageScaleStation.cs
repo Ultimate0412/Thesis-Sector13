@@ -256,7 +256,7 @@ public class PackageScaleStation : BaseDropPoint
         // Header
         TextMeshProUGUI header = CreateText(canvasObj.transform, "ScaleHeaderText",
             "SECTOR 13 // CARGO SCALE", 30f, new Color(1f, 0.827f, 0.302f), TextAlignmentOptions.Center);
-        SetRect(header.rectTransform, new Vector2(0f, -26f), new Vector2(-24f, 44f), new Vector2(0.5f, 1f));
+        SetRect(header.rectTransform, new Vector2(0f, -26f), new Vector2(696f, 44f), new Vector2(0.5f, 1f));
 
         // เส้นคั่น
         GameObject dividerObj = CreateUIObject("Divider", canvasObj.transform);
@@ -273,18 +273,18 @@ public class PackageScaleStation : BaseDropPoint
         // Status
         statusText = CreateText(canvasObj.transform, "ScaleStatusText",
             standbyStatus, 24f, standbyColor, TextAlignmentOptions.Left);
-        SetRect(statusText.rectTransform, new Vector2(0f, -82f), new Vector2(-48f, 32f), new Vector2(0.5f, 1f));
+        SetRect(statusText.rectTransform, new Vector2(0f, -82f), new Vector2(672f, 32f), new Vector2(0.5f, 1f));
 
         // น้ำหนัก (ตัวใหญ่กลางจอ)
         weightText = CreateText(canvasObj.transform, "ScaleWeightText",
             $"{standbyWeight} {weightUnit}", 110f, standbyColor, TextAlignmentOptions.Center);
-        SetRect(weightText.rectTransform, new Vector2(0f, -18f), new Vector2(-24f, 160f), new Vector2(0.5f, 0.5f));
+        SetRect(weightText.rectTransform, new Vector2(0f, -18f), new Vector2(696f, 160f), new Vector2(0.5f, 0.5f));
         weightText.fontStyle = FontStyles.Bold;
 
         // Hint
         hintText = CreateText(canvasObj.transform, "ScaleHintText",
             standbyHint, 22f, new Color(1f, 0.827f, 0.302f), TextAlignmentOptions.Center);
-        SetRect(hintText.rectTransform, new Vector2(0f, 30f), new Vector2(-40f, 40f), new Vector2(0.5f, 0f));
+        SetRect(hintText.rectTransform, new Vector2(0f, 30f), new Vector2(680f, 40f), new Vector2(0.5f, 0f));
 
         screenBuilt = true;
     }
