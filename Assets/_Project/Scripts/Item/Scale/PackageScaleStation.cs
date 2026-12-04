@@ -83,7 +83,8 @@ public class PackageScaleStation : BaseDropPoint
     {
         if (currentPlacedItem != null)
         {
-            return "[E]/[Q] Pick Up Package";
+            // ใช้ Q เท่านั้น เพราะ E ถูกใช้เปิดกล่อง (mimic จะแปลงร่างทันที)
+            return "[Q] Pick Up Package";
         }
 
         GameObject held = (PlayerPickupSystem.Instance != null) ? PlayerPickupSystem.Instance.heldObject : null;

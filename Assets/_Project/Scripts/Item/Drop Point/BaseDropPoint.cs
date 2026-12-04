@@ -123,7 +123,22 @@ public abstract class BaseDropPoint : MonoBehaviour, IInteractable
             Destroy(hologramInstance.GetComponent<Rigidbody>());
             Destroy(hologramInstance.GetComponent<Collider>());
             Destroy(hologramInstance.GetComponent<ItemObject>());
-            Destroy(hologramInstance.GetComponent<PackageBox>());
+
+            // MimicPackage มี [RequireComponent(typeof(PackageBox))]
+            // ถ้าลบ PackageBox ออกจาก hologram ของ mimic จะขึ้น error
+            // "Can't remove PackageBox because MimicPackage depends on it"
+            // เก็บทั้งสองคอมโพเนนต์ไว้แต่ปิดการทำงาน (hologram ไม่มี collider อยู่แล้ว)
+            MimicPackage mimic = hologramInstance.GetComponent<MimicPackage>();
+            if (mimic != null)
+            {
+                mimic.enabled = false;
+                PackageBox mimicBox = hologramInstance.GetComponent<PackageBox>();
+                if (mimicBox != null) mimicBox.enabled = false;
+            }
+            else
+            {
+                Destroy(hologramInstance.GetComponent<PackageBox>());
+            }
 
             // เช็คสถานะตอนสร้างครั้งแรกแล้วใส่สีให้ถูกต้องทันที
             bool canPlace = CanPlaceHere();
